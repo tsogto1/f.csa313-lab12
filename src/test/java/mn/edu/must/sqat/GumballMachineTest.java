@@ -164,4 +164,19 @@ class GumballMachineTest {
             check(soldOut, SOLD_OUT, 0, 0);
         }
     }
+
+    @Test
+    void regressionLastGumballClearsCoin() {
+    GumballMachine m = new GumballMachine(1);
+
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+
+        assertEquals(SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertEquals(1, m.getDispensed());
+
+        assertFalse(m.hasCoin(),
+            "Coin must be cleared after dispensing the last gumball");
+    }
 }
