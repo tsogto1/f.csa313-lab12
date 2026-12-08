@@ -67,3 +67,46 @@ stateDiagram-v2
 - I1: gumballs >= 0
 - I2: state == SOLD_OUT <=> gumballs == 0
 - I3: hasCoin == true <=> state == READY
+
+## Хэсэг B. Шилжилтийн тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| 1 | Start | Constructor | n > 0 | IDLE | initialIdle |
+| 2 | Start | Constructor | n == 0 | SOLD_OUT | initialSoldOut |
+| 3 | IDLE | insertCoin | - | READY | idleInsertCoin |
+| 4 | IDLE | ejectCoin | - | IDLE | idleEjectCoin |
+| 5 | IDLE | turnCrank | - | IDLE | idleTurnCrank |
+| 6 | IDLE | refill(n) | n > 0 | IDLE | idleRefill |
+| 7 | READY | insertCoin | - | READY | readyInsertCoin |
+| 8 | READY | ejectCoin | - | IDLE | readyEjectCoin |
+| 9 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankToIdle |
+| 10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankToSoldOut |
+| 11 | READY | refill(n) | n > 0 | READY | readyRefill |
+| 12 | SOLD_OUT | insertCoin | - | SOLD_OUT | soldOutInsertCoin |
+| 13 | SOLD_OUT | ejectCoin | - | SOLD_OUT | soldOutEjectCoin |
+| 14 | SOLD_OUT | turnCrank | - | SOLD_OUT | soldOutTurnCrank |
+| 15 | SOLD_OUT | refill(n) | n > 0 | IDLE | soldOutRefill |
+| 16 | Дурын | refill(n) | n <= 0 | Өөрчлөлтгүй | invalidRefill |
+
+### Тестийн үр дүн
+
+- Tests run: 16
+- Failures: 0
+- Errors: 0
+- Transition coverage: 13/13 = 100%
+
+Тестийн гаралт: [mvn-test-B.txt](results/mvn-test-B.txt)
+
+### Юуг баталсан, юуг баталж чадаагүй вэ?
+
+Шилжилтийн тестүүд нь FSM загварын бүх 13 үндсэн
+шилжилтийн очих төлөв, буцаах утга болон бохины
+үлдэгдлийг сонгосон оролтууд дээр шалгасан.
+
+Гэвч шилжилтийн 100% хамралт нь бүх боломжит үйлдлийн
+дараалал зөв ажиллахыг батлахгүй.
+
+Мөн эдгээр тестэд hasCoin талбарыг тусад нь
+шалгаагүй тул бүх инвариант хангагдсан гэж
+дүгнэх боломжгүй.
