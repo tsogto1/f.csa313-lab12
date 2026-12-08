@@ -110,3 +110,50 @@ stateDiagram-v2
 Мөн эдгээр тестэд hasCoin талбарыг тусад нь
 шалгаагүй тул бүх инвариант хангагдсан гэж
 дүгнэх боломжгүй.
+
+## Хэсэг C. Mini bounded model checker
+
+Model checker нь insertCoin, ejectCoin, turnCrank,
+refill(2) гэсэн дөрвөн үйлдлийн боломжит бүх дарааллыг
+0-5 гүнд, 0, 1, 3 гэсэн эхлэлийн утгууд дээр шалгасан.
+
+### Checker-ийн үр дүн
+
+- Checked sequences: 4095
+- Violating sequences: 196
+- Non-violating sequences: 3899
+- Tests run: 1
+- Failures: 1
+- BUILD FAILURE
+
+Гаралт: [checker-bug.txt](results/checker-bug.txt)
+
+### Хамгийн богино сөрөг жишээ
+
+```text
+Initial gumballs: 1
+Depth: 2
+Sequence: [insertCoin, turnCrank]
+Broken invariants: [I3]
+State: SOLD_OUT
+Gumballs: 0
+Has coin: true
+```
+
+Нэг бохьтой машинд зоос хийж, бариулыг эргүүлэхэд
+сүүлийн бохь гарч SOLD_OUT төлөвт шилжсэн боловч
+hasCoin талбар true хэвээр үлдсэн.
+
+Энэ нь I3 буюу hasCoin == true зөвхөн READY төлөвт
+байх ёстой гэсэн инвариантыг зөрчиж байна.
+
+### B хэсгийн тест яагаад алдааг илрүүлээгүй вэ?
+
+readyTurnCrankToSoldOut тест нь очих төлөв, буцаах
+утга, бохины үлдэгдэл болон гаргасан бохины тоог
+шалгасан боловч hasCoin талбарыг шалгаагүй.
+
+Иймээс шилжилтийн хамралт 100% байсан ч I3 инвариантын
+зөрчлийг илрүүлээгүй. Model checker бүх боломжит богино
+дарааллын эцсийн төлөв дээр инвариантуудыг шалгаснаар
+уг алдааг илрүүлсэн.
